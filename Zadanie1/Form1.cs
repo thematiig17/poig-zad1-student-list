@@ -30,6 +30,10 @@ namespace Zadanie1
 
         private void button_wyslij_Click(object sender, EventArgs e)
         {
+            if(!sprawdzPoprawnoscDanych())
+            {
+                return;
+            }
             string imie = textBox_Imie.Text;
             string nazwisko = textBox_Nazwisko.Text;
             DateTime dataUrodzenia = dateTime_DataUrodzenia.Value;
@@ -121,5 +125,55 @@ namespace Zadanie1
                 textBox_NrMieszkania.Enabled = false;
             }
         }
+
+        private void button_EdytujDane_Click(object sender, EventArgs e)
+        {
+            if(!sprawdzPoprawnoscDanych())
+            {
+                return;
+            }
+            Student student = dziennik.getStudent(listBox_Studenci.SelectedIndex);
+            student.imie = textBox_Imie.Text;
+            student.nazwisko = textBox_Nazwisko.Text;
+            student.dataUrodzenia = dateTime_DataUrodzenia.Value;
+            student.rokStudiow = (Student.RokStudiow)comboBox_RokStudiow.SelectedIndex;
+
+            student.adresZamieszkania.miejscowosc = textBox_Miasto.Text;
+            student.adresZamieszkania.kodPocztowyTop = int.Parse(textBox_KodPocztowyTop.Text);
+            student.adresZamieszkania.kodPocztowyBot = int.Parse(textBox_KodPocztowyBot.Text);
+            student.adresZamieszkania.ulica = textBox_Ulica.Text;
+            student.adresZamieszkania.numerBudynku = int.Parse(textBox_NrBudynku.Text);
+
+            MessageBox.Show(this, "Pomyslnie zaktualizowano dane studenta.", "Lista Studentow", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            refreshListBox();
+        }
+        public bool sprawdzPoprawnoscDanych()
+        {
+            if (string.IsNullOrWhiteSpace(textBox_Imie.Text) || string.IsNullOrWhiteSpace(textBox_Nazwisko.Text) ||
+                string.IsNullOrWhiteSpace(textBox_Miasto.Text) || string.IsNullOrWhiteSpace(textBox_KodPocztowyTop.Text) ||
+                string.IsNullOrWhiteSpace(textBox_KodPocztowyBot.Text) || string.IsNullOrWhiteSpace(textBox_Ulica.Text) ||
+                string.IsNullOrWhiteSpace(textBox_NrBudynku.Text))
+            {
+                MessageBox.Show(this, "Wszystkie pola muszą być wypełnione.", "Błąd", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+            if (!int.TryParse(textBox_KodPocztowyTop.Text, out _) || !int.TryParse(textBox_KodPocztowyBot.Text, out _) ||
+                !int.TryParse(textBox_NrBudynku.Text, out _))
+            {
+                MessageBox.Show(this, "Kod pocztowy i numer budynku muszą być liczbami.", "Błąd", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+            if(checkBox_CzyNrMieszkania.Checked && !int.TryParse(textBox_NrMieszkania.Text, out _))
+            {
+                MessageBox.Show(this, "Numer mieszkania musi być liczbą.", "Błąd", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+            return true;
+        }
     }
 }
+
+//System.Diagnostics.Debug.WriteLine() - do debugowania
+
+//delegata - wybieramy jakie metody maja sie wykonac i wykonuja sie wszystkie, a z ostatniej zwraca sie wynik.

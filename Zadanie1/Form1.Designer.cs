@@ -361,6 +361,7 @@
             button_EdytujDane.TabIndex = 13;
             button_EdytujDane.Text = "Edytuj dane studenta";
             button_EdytujDane.UseVisualStyleBackColor = true;
+            button_EdytujDane.Click += button_EdytujDane_Click;
             // 
             // button_UsunDane
             // 
