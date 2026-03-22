@@ -43,7 +43,7 @@ namespace Zadanie1
             int kodPocztowyTop = int.Parse(textBox_KodPocztowyTop.Text);
             int kodPocztowyBot = int.Parse(textBox_KodPocztowyBot.Text);
             string ulica = textBox_Ulica.Text;
-            int nrBudynku = int.Parse(textBox_NrBudynku.Text);
+            string nrBudynku = textBox_NrBudynku.Text;
             int nrMieszkania = 0;
 
             if (checkBox_CzyNrMieszkania.Checked)
@@ -160,6 +160,10 @@ namespace Zadanie1
 
         private void button_EdytujDane_Click(object sender, EventArgs e)
         {
+            if (listBox_Studenci.SelectedIndex < 0)
+            {
+                return;
+            }
             if (!sprawdzPoprawnoscDanych())
             {
                 return;
@@ -174,7 +178,7 @@ namespace Zadanie1
             student.adresZamieszkania.kodPocztowyTop = int.Parse(textBox_KodPocztowyTop.Text);
             student.adresZamieszkania.kodPocztowyBot = int.Parse(textBox_KodPocztowyBot.Text);
             student.adresZamieszkania.ulica = textBox_Ulica.Text;
-            student.adresZamieszkania.numerBudynku = int.Parse(textBox_NrBudynku.Text);
+            student.adresZamieszkania.numerBudynku = textBox_NrBudynku.Text;
 
             if (checkBox_CzyNrMieszkania.Checked)
             {
@@ -199,10 +203,9 @@ namespace Zadanie1
                 MessageBox.Show(this, "Wszystkie pola muszą być wypełnione.", "Błąd", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
-            if (!int.TryParse(textBox_KodPocztowyTop.Text, out _) || !int.TryParse(textBox_KodPocztowyBot.Text, out _) ||
-                !int.TryParse(textBox_NrBudynku.Text, out _))
+            if (!int.TryParse(textBox_KodPocztowyTop.Text, out _) || !int.TryParse(textBox_KodPocztowyBot.Text, out _))
             {
-                MessageBox.Show(this, "Kod pocztowy i numer budynku muszą być liczbami.", "Błąd", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(this, "Kod pocztowy musi składać się wyłącznie z liczb!", "Błąd", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
             if (checkBox_CzyNrMieszkania.Checked && !int.TryParse(textBox_NrMieszkania.Text, out _))
@@ -213,6 +216,11 @@ namespace Zadanie1
             if (textBox_KodPocztowyTop.Text.Length != 2 || textBox_KodPocztowyBot.Text.Length != 3)
             {
                 MessageBox.Show(this, "Kod pocztowy musi składać się z 5 cyfr (format: XX-XXX).", "Błąd", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+            if (!Char.IsDigit(textBox_NrBudynku.Text[0]))
+            {
+                MessageBox.Show(this, "Numer budynku musi zaczynać się od cyfry.", "Błąd", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
             return true;
@@ -239,6 +247,38 @@ namespace Zadanie1
             }
             dziennik.usunStudenta(listBox_Studenci.SelectedIndex);
             refreshListBox();
+        }
+
+        private void textBox_Nazwisko_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsLetter(e.KeyChar) && !char.IsControl(e.KeyChar) && !char.IsWhiteSpace(e.KeyChar))
+            {
+                e.Handled = true;
+            }
+        }
+
+        private void textBox_Miasto_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsLetter(e.KeyChar) && !char.IsControl(e.KeyChar) && !char.IsWhiteSpace(e.KeyChar))
+            {
+                e.Handled = true;
+            }
+        }
+
+        private void textBox_KodPocztowyTop_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar))
+            {
+                e.Handled = true;
+            }
+        }
+
+        private void textBox_KodPocztowyBot_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar))
+            {
+                e.Handled = true;
+            }
         }
     }
 }

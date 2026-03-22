@@ -9,7 +9,7 @@
       "kodPocztowyTop": 11,
       "kodPocztowyBot": 211,
       "ulica": "Opolska",
-      "numerBudynku": 51,
+      "numerBudynku": "51",
       "numerMieszkania": 0
     },
     "rokStudiow": 1
@@ -24,7 +24,7 @@
       "kodPocztowyTop": 41,
       "kodPocztowyBot": 214,
       "ulica": "Katowicka",
-      "numerBudynku": 121,
+      "numerBudynku": "121",
       "numerMieszkania": 51
     },
     "rokStudiow": 2
@@ -39,7 +39,7 @@
       "kodPocztowyTop": 1,
       "kodPocztowyBot": 863,
       "ulica": "Marsza\u0142kowska",
-      "numerBudynku": 121,
+      "numerBudynku": "121",
       "numerMieszkania": 9
     },
     "rokStudiow": 1
@@ -54,7 +54,7 @@
       "kodPocztowyTop": 22,
       "kodPocztowyBot": 222,
       "ulica": "wafwaf21",
-      "numerBudynku": 2312,
+      "numerBudynku": "2312",
       "numerMieszkania": 0
     },
     "rokStudiow": 0

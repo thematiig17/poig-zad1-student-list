@@ -111,6 +111,7 @@
             textBox_Nazwisko.Name = "textBox_Nazwisko";
             textBox_Nazwisko.Size = new Size(208, 23);
             textBox_Nazwisko.TabIndex = 4;
+            textBox_Nazwisko.KeyPress += textBox_Nazwisko_KeyPress;
             // 
             // comboBox_RokStudiow
             // 
@@ -254,6 +255,7 @@
             textBox_KodPocztowyBot.Name = "textBox_KodPocztowyBot";
             textBox_KodPocztowyBot.Size = new Size(36, 23);
             textBox_KodPocztowyBot.TabIndex = 8;
+            textBox_KodPocztowyBot.KeyPress += textBox_KodPocztowyBot_KeyPress;
             // 
             // label10
             // 
@@ -273,6 +275,7 @@
             textBox_KodPocztowyTop.Name = "textBox_KodPocztowyTop";
             textBox_KodPocztowyTop.Size = new Size(28, 23);
             textBox_KodPocztowyTop.TabIndex = 6;
+            textBox_KodPocztowyTop.KeyPress += textBox_KodPocztowyTop_KeyPress;
             // 
             // label9
             // 
@@ -331,6 +334,7 @@
             textBox_Miasto.Name = "textBox_Miasto";
             textBox_Miasto.Size = new Size(208, 23);
             textBox_Miasto.TabIndex = 3;
+            textBox_Miasto.KeyPress += textBox_Miasto_KeyPress;
             // 
             // textBox_Ulica
             // 
@@ -413,7 +417,7 @@
             Controls.Add(listBox_Studenci);
             Margin = new Padding(2, 1, 2, 1);
             Name = "Form1";
-            Text = "Form1";
+            Text = "Lista studentow - Mateusz Grabowski";
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
             groupBox2.ResumeLayout(false);
