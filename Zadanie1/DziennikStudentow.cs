@@ -24,5 +24,17 @@ namespace Zadanie1
         {
             return listaStudentow.Count;
         }
+        public List<Student> getWszyscyStudenci()
+        {
+            return listaStudentow;
+        }
+        public void setWszyscyStudenci(List<Student> studenci)
+        {
+            listaStudentow = studenci;
+        }
+        public void usunStudenta(int id)
+        {
+            listaStudentow.RemoveAt(id);
+        }
     }
 }

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "210f834b-6423-47f2-a451-a3ecb13164f1",
+    "imie": "Adam",
+    "nazwisko": "Nowak",
+    "dataUrodzenia": "1995-07-04T08:45:22.267",
+    "adresZamieszkania": {
+      "miejscowosc": "Krak\u00F3w",
+      "kodPocztowyTop": 11,
+      "kodPocztowyBot": 211,
+      "ulica": "Opolska",
+      "numerBudynku": 51,
+      "numerMieszkania": 0
+    },
+    "rokStudiow": 1
+  },
+  {
+    "id": "2714f56e-6286-43ea-a9ae-bd9155eed3da",
+    "imie": "Janusz",
+    "nazwisko": "Kowalski",
+    "dataUrodzenia": "1995-07-29T08:45:22.267",
+    "adresZamieszkania": {
+      "miejscowosc": "Gliwice",
+      "kodPocztowyTop": 41,
+      "kodPocztowyBot": 214,
+      "ulica": "Katowicka",
+      "numerBudynku": 121,
+      "numerMieszkania": 51
+    },
+    "rokStudiow": 2
+  }
+]

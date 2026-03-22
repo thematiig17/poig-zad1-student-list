@@ -30,7 +30,7 @@ namespace Zadanie1
 
         private void button_wyslij_Click(object sender, EventArgs e)
         {
-            if(!sprawdzPoprawnoscDanych())
+            if (!sprawdzPoprawnoscDanych())
             {
                 return;
             }
@@ -44,8 +44,14 @@ namespace Zadanie1
             int kodPocztowyBot = int.Parse(textBox_KodPocztowyBot.Text);
             string ulica = textBox_Ulica.Text;
             int nrBudynku = int.Parse(textBox_NrBudynku.Text);
+            int nrMieszkania = 0;
 
-            Adres adres = new Adres(miejscowosc, kodPocztowyTop, kodPocztowyBot, ulica, nrBudynku);
+            if (checkBox_CzyNrMieszkania.Checked)
+            {
+                nrMieszkania = int.Parse(textBox_NrMieszkania.Text);
+            }
+
+            Adres adres = new Adres(miejscowosc, kodPocztowyTop, kodPocztowyBot, ulica, nrBudynku, nrMieszkania);
 
 
             Student student = new Student(imie, nazwisko, dataUrodzenia, rokStudiow, adres);
@@ -67,32 +73,22 @@ namespace Zadanie1
 
         private void button1_Click(object sender, EventArgs e)
         {
-            var fileContent = string.Empty;
-            var filePath = string.Empty;
+            OpenFileDialog openFileDialog = new OpenFileDialog();
+            openFileDialog.Filter = "Pliki JSON (*.json)|*.json|Wszystkie pliki (*.*)|*.*";
+            openFileDialog.Title = "Wczytaj listę studentów";
 
-            using (OpenFileDialog openFileDialog = new OpenFileDialog())
+            if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
-                openFileDialog.InitialDirectory = "c:\\";
-                openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-                openFileDialog.FilterIndex = 2;
-                openFileDialog.RestoreDirectory = true;
-
-                if (openFileDialog.ShowDialog() == DialogResult.OK)
+                try
                 {
-                    //Get the path of specified file
-                    filePath = openFileDialog.FileName;
-
-                    //Read the contents of the file into a stream
-                    var fileStream = openFileDialog.OpenFile();
-
-                    using (StreamReader reader = new StreamReader(fileStream))
-                    {
-                        fileContent = reader.ReadToEnd();
-                    }
+                    dziennik.setWszyscyStudenci(StudentJsonHelper.OdczytajZJsona(openFileDialog.FileName));
+                    refreshListBox();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Wystąpił błąd podczas wczytywania: {ex.Message}");
                 }
             }
-
-            MessageBox.Show(fileContent, "File Content at path: " + filePath, MessageBoxButtons.OK);
         }
 
         private void label3_Click(object sender, EventArgs e)
@@ -102,16 +98,52 @@ namespace Zadanie1
 
         private void listBox_Studenci_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (listBox_Studenci.SelectedIndex < 0)
+            {
+                return;
+            }
             Student student = dziennik.getStudent(listBox_Studenci.SelectedIndex);
+
+            dateTime_DataUrodzenia.Value = student.dataUrodzenia;
+            comboBox_RokStudiow.SelectedIndex = (int)student.rokStudiow;
 
             textBox_Imie.Text = student.imie;
             textBox_Nazwisko.Text = student.nazwisko;
             textBox_Miasto.Text = student.adresZamieszkania.miejscowosc;
-            textBox_KodPocztowyBot.Text = student.adresZamieszkania.kodPocztowyBot.ToString();
-            textBox_KodPocztowyTop.Text = student.adresZamieszkania.kodPocztowyTop.ToString();
+            if (student.adresZamieszkania.kodPocztowyTop < 10)
+            {
+                textBox_KodPocztowyTop.Text = "0" + student.adresZamieszkania.kodPocztowyTop.ToString();
+            }
+            else
+            {
+                textBox_KodPocztowyTop.Text = student.adresZamieszkania.kodPocztowyTop.ToString();
+            }
+            if (student.adresZamieszkania.kodPocztowyBot < 10)
+            {
+                textBox_KodPocztowyBot.Text = "00" + student.adresZamieszkania.kodPocztowyBot.ToString();
+            }
+            else if (student.adresZamieszkania.kodPocztowyBot < 100)
+            {
+                textBox_KodPocztowyBot.Text = "0" + student.adresZamieszkania.kodPocztowyBot.ToString();
+            }
+            else
+            {
+                textBox_KodPocztowyBot.Text = student.adresZamieszkania.kodPocztowyBot.ToString();
+            }
             textBox_Ulica.Text = student.adresZamieszkania.ulica;
             textBox_NrBudynku.Text = student.adresZamieszkania.numerBudynku.ToString();
-
+            if (student.adresZamieszkania.numerMieszkania == 0)
+            {
+                textBox_NrMieszkania.Text = string.Empty;
+                textBox_NrMieszkania.Enabled = false;
+                checkBox_CzyNrMieszkania.Checked = false;
+            }
+            else
+            {
+                textBox_NrMieszkania.Text = student.adresZamieszkania.numerMieszkania.ToString();
+                textBox_NrMieszkania.Enabled = true;
+                checkBox_CzyNrMieszkania.Checked = true;
+            }
         }
 
         private void checkBox_CzyNrMieszkania_CheckStateChanged(object sender, EventArgs e)
@@ -128,7 +160,7 @@ namespace Zadanie1
 
         private void button_EdytujDane_Click(object sender, EventArgs e)
         {
-            if(!sprawdzPoprawnoscDanych())
+            if (!sprawdzPoprawnoscDanych())
             {
                 return;
             }
@@ -143,6 +175,15 @@ namespace Zadanie1
             student.adresZamieszkania.kodPocztowyBot = int.Parse(textBox_KodPocztowyBot.Text);
             student.adresZamieszkania.ulica = textBox_Ulica.Text;
             student.adresZamieszkania.numerBudynku = int.Parse(textBox_NrBudynku.Text);
+
+            if (checkBox_CzyNrMieszkania.Checked)
+            {
+                student.adresZamieszkania.numerMieszkania = int.Parse(textBox_NrMieszkania.Text);
+            }
+            else
+            {
+                student.adresZamieszkania.numerMieszkania = 0;
+            }
 
             MessageBox.Show(this, "Pomyslnie zaktualizowano dane studenta.", "Lista Studentow", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
@@ -164,16 +205,40 @@ namespace Zadanie1
                 MessageBox.Show(this, "Kod pocztowy i numer budynku muszą być liczbami.", "Błąd", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
-            if(checkBox_CzyNrMieszkania.Checked && !int.TryParse(textBox_NrMieszkania.Text, out _))
+            if (checkBox_CzyNrMieszkania.Checked && !int.TryParse(textBox_NrMieszkania.Text, out _))
             {
                 MessageBox.Show(this, "Numer mieszkania musi być liczbą.", "Błąd", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
+            if (textBox_KodPocztowyTop.Text.Length != 2 || textBox_KodPocztowyBot.Text.Length != 3)
+            {
+                MessageBox.Show(this, "Kod pocztowy musi składać się z 5 cyfr (format: XX-XXX).", "Błąd", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
             return true;
+        }
+
+        private void button_ZapiszPlik_Click(object sender, EventArgs e)
+        {
+            SaveFileDialog saveFileDialog = new SaveFileDialog();
+            saveFileDialog.Filter = "Pliki JSON (*.json)|*.json|Wszystkie pliki (*.*)|*.*";
+            saveFileDialog.Title = "Zapisz liste studentów";
+            if (saveFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                StudentJsonHelper.ZapiszDoJsona(dziennik.getWszyscyStudenci(), saveFileDialog.FileName);
+                MessageBox.Show("Lista studentów została zapisana do pliku JSON.", "Zapisano", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+
+        private void button_UsunDane_Click(object sender, EventArgs e)
+        {
+            if (listBox_Studenci.SelectedIndex < 0)
+            {
+                MessageBox.Show(this, "Nie wybrano studenta do usunięcia.", "Błąd", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            dziennik.usunStudenta(listBox_Studenci.SelectedIndex);
+            refreshListBox();
         }
     }
 }
-
-//System.Diagnostics.Debug.WriteLine() - do debugowania
-
-//delegata - wybieramy jakie metody maja sie wykonac i wykonuja sie wszystkie, a z ostatniej zwraca sie wynik.

@@ -19,7 +19,9 @@ namespace Zadanie1
             II = 2,
             III = 3
         }
-
+        public Student()
+        {
+        }
         public Student(string imie, string nazwisko, DateTime dataUrodzenia, RokStudiow rokStudiow, Adres adres)
         {
             this.imie = imie;
